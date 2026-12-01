@@ -158,8 +158,16 @@
     transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
   }
 
+  /* backdrop-filter would make the header the containing block for the fixed
+     menu, shrinking it to the header's height and losing its background */
   .site-header--open {
     background-color: var(--ink);
+    backdrop-filter: none;
+  }
+
+  .menu-open,
+  .menu-open body {
+    overflow: hidden;
   }
 
   .site-header--open .site-nav {

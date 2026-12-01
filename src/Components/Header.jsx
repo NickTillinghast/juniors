@@ -35,6 +35,12 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Lock page scroll while the mobile menu is open (the CSS only applies it on phone widths)
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", open);
+    return () => document.documentElement.classList.remove("menu-open");
+  }, [open]);
+
   const close = () => setOpen(false);
 
   const className = ["site-header", scrolled && "site-header--solid", open && "site-header--open"]
