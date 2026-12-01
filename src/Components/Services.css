@@ -19,9 +19,9 @@
   padding: clamp(0.9rem, 2vw, 1.4rem) 0;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   transition: color 0.2s, padding 0.3s;
 }
 
@@ -31,12 +31,12 @@
 }
 
 .menu-board__name {
-  font-size: clamp(1.45rem, 3.4vw, 2.7rem);
+  font-size: clamp(1.25rem, 2.9vw, 2.3rem);
 }
 
 .menu-board__price {
-  font-size: clamp(1.45rem, 3.4vw, 2.7rem);
-  font-weight: 900;
+  font-size: clamp(1.25rem, 2.9vw, 2.3rem);
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
@@ -53,14 +53,14 @@
 .house-call__title {
   font-family: var(--font-display);
   font-size: var(--fs-h3);
-  font-weight: 900;
+  font-weight: 400;
 }
 
 .house-call__price {
   margin-left: auto;
   font-family: var(--font-display);
   font-size: var(--fs-h3);
-  font-weight: 900;
+  font-weight: 400;
   color: var(--signal);
 }
 
