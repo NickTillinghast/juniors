@@ -4,14 +4,11 @@ import SampleButton, { BOOKING_MESSAGE, SOCIAL_MESSAGE } from "./SampleButton";
 import { ADDRESS, PHONE } from "../links";
 import "./Footer.css";
 
+// Placeholder hours for the sample site, not the shop's real schedule
 const hours = [
+  ["Mon – Fri", "9am–5pm"],
+  ["Saturday", "10am–4pm"],
   ["Sunday", "Closed"],
-  ["Monday", "Closed"],
-  ["Tuesday", "9am–6pm"],
-  ["Wednesday", "9am–6pm"],
-  ["Thursday", "9am–6pm"],
-  ["Friday", "9am–6pm"],
-  ["Saturday", "8am–4pm"],
 ];
 
 export default function Footer() {
@@ -50,7 +47,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="footer-note">Sample site — the address, phone number and booking are placeholders.</p>
+      <p className="footer-note">Sample site — the address, phone number, hours and booking are placeholders.</p>
 
       <div className="footer-wordmark" aria-hidden="true">Junior's</div>
     </footer>
