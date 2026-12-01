@@ -1,5 +1,5 @@
 import React from "react";
-import { INSTAGRAM_URL } from "../links";
+import SampleButton, { SOCIAL_MESSAGE } from "./SampleButton";
 import "./Barbers.css";
 
 const cloudinary = (path, width) =>
@@ -43,7 +43,7 @@ export default function Barbers() {
         </h1>
         <p className="hero__subtitle">I hire only the best.</p>
         <div className="hero__actions">
-          <a className="button button--signal" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Check Out Our Cuts</a>
+          <SampleButton className="button button--signal" message={SOCIAL_MESSAGE}>Check Out Our Cuts</SampleButton>
         </div>
       </section>
 
@@ -108,7 +108,7 @@ export default function Barbers() {
               </figure>
             ))}
           </div>
-          <a className="button" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">See More on Instagram</a>
+          <SampleButton className="button" message={SOCIAL_MESSAGE}>See More on Instagram</SampleButton>
         </div>
       </section>
     </div>

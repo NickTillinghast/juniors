@@ -235,10 +235,30 @@ img {
   color: var(--bone);
 }
 
-/* "This is a sample site" notice opened by BookButton */
+/* A button styled like plain text, for SampleButtons that replace links */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+/* "This is a sample site" notice opened by SampleButton */
 .sample-dialog {
   /* Stays visible even when opened from the hidden mobile menu */
   visibility: visible;
+  /* Resets text styles it would otherwise inherit from where its button sits */
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
   max-width: min(30rem, calc(100vw - 2.5rem));
   padding: 0;
   border: 1px solid var(--line);

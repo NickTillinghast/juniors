@@ -1,5 +1,5 @@
 import React from "react";
-import BookButton from "./BookButton";
+import SampleButton, { BOOKING_MESSAGE } from "./SampleButton";
 import "./Services.css";
 
 const prices = [
@@ -23,7 +23,7 @@ export default function Services() {
         </h1>
         <p className="hero__subtitle">We stand by our quality of work.</p>
         <div className="hero__actions">
-          <BookButton className="button button--signal">Book With Us</BookButton>
+          <SampleButton message={BOOKING_MESSAGE} className="button button--signal">Book With Us</SampleButton>
         </div>
       </section>
 

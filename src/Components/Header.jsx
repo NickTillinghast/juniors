@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
-import BookButton from "./BookButton";
+import SampleButton, { BOOKING_MESSAGE } from "./SampleButton";
 import "./Header.css";
 
 const links = [
@@ -54,9 +54,9 @@ export default function Header() {
             {label}
           </NavLink>
         ))}
-        <BookButton className="button button--signal site-nav__book" onClick={close}>
+        <SampleButton message={BOOKING_MESSAGE} className="button button--signal site-nav__book" onClick={close}>
           Book
-        </BookButton>
+        </SampleButton>
       </nav>
       <button
         className="burger"

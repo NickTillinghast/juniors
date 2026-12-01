@@ -27,13 +27,16 @@
   line-height: 1.05;
 }
 
-.location__details a {
+.location__details a,
+.location__details .link-button {
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .location__details a:hover,
-.location__details a:focus-visible {
+.location__details a:focus-visible,
+.location__details .link-button:hover,
+.location__details .link-button:focus-visible {
   color: var(--signal);
 }
 

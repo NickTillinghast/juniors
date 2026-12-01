@@ -1,7 +1,7 @@
 import React from "react";
 import { FaFacebookF, FaInstagram, FaYelp } from "react-icons/fa";
-import BookButton from "./BookButton";
-import { ADDRESS, FACEBOOK_URL, INSTAGRAM_URL, PHONE, YELP_URL } from "../links";
+import SampleButton, { BOOKING_MESSAGE, SOCIAL_MESSAGE } from "./SampleButton";
+import { ADDRESS, PHONE } from "../links";
 import "./Footer.css";
 
 const hours = [
@@ -17,10 +17,10 @@ const hours = [
 export default function Footer() {
   return (
     <footer className="footer">
-      <BookButton className="footer-cta">
+      <SampleButton message={BOOKING_MESSAGE} className="footer-cta">
         <span className="footer-cta__text">Book your chair</span>
         <span className="footer-cta__arrow" aria-hidden="true">→</span>
-      </BookButton>
+      </SampleButton>
 
       <div className="footer-main">
         <div className="footer-info">
@@ -33,9 +33,9 @@ export default function Footer() {
           <span className="label">Contact</span>
           <p><a className="footer-link" href={PHONE.href}>{PHONE.label}</a></p>
           <div className="social-links">
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
-            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
-            <a href={YELP_URL} target="_blank" rel="noopener noreferrer" aria-label="Yelp reviews"><FaYelp /></a>
+            <SampleButton className="link-button" message={SOCIAL_MESSAGE} ariaLabel="Instagram"><FaInstagram /></SampleButton>
+            <SampleButton className="link-button" message={SOCIAL_MESSAGE} ariaLabel="Facebook"><FaFacebookF /></SampleButton>
+            <SampleButton className="link-button" message={SOCIAL_MESSAGE} ariaLabel="Yelp reviews"><FaYelp /></SampleButton>
           </div>
         </div>
         <div className="footer-info">

@@ -1,5 +1,6 @@
 import React from "react";
-import { ADDRESS, INSTAGRAM_URL, PHONE } from "../links";
+import SampleButton, { SOCIAL_MESSAGE } from "./SampleButton";
+import { ADDRESS, PHONE } from "../links";
 import "./Location.css";
 
 export default function Location() {
@@ -26,7 +27,7 @@ export default function Location() {
             </div>
             <div>
               <dt className="label">Connect with us</dt>
-              <dd><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@juniorsbarberparlor</a></dd>
+              <dd><SampleButton className="link-button" message={SOCIAL_MESSAGE}>@juniorsbarberparlor</SampleButton></dd>
             </div>
           </dl>
           <iframe

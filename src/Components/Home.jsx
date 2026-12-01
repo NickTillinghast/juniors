@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 import Ticker from "./Ticker";
-import BookButton from "./BookButton";
+import SampleButton, { BOOKING_MESSAGE } from "./SampleButton";
 import "./Home.css";
 
 const cloudinary = (path, width) =>
@@ -20,7 +20,7 @@ export default function Home() {
         </h1>
         <p className="hero__subtitle">Traditional men's haircuts, hot towel shaves and beard trims, done the old school way.</p>
         <div className="hero__actions">
-          <BookButton className="button button--signal">Book Now</BookButton>
+          <SampleButton message={BOOKING_MESSAGE} className="button button--signal">Book Now</SampleButton>
           <Link className="button" to="/Services">See Services</Link>
         </div>
       </section>
