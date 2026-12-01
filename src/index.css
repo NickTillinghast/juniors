@@ -9,7 +9,7 @@
   --signal: #ff4a1c;
   --signal-dark: #d93a10;
 
-  --font-display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
   --font-body: "Instrument Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
@@ -17,9 +17,9 @@
   --fs-body: 1.0625rem;
   --fs-small: 0.875rem;
   --fs-label: 0.75rem;
-  --fs-h3: 1.6rem;
-  --fs-h2: clamp(2.6rem, 6vw, 4.75rem);
-  --fs-display: clamp(3.6rem, 11vw, 9.5rem);
+  --fs-h3: 1.45rem;
+  --fs-h2: clamp(2.3rem, 5vw, 3.9rem);
+  --fs-display: clamp(3.1rem, 8.5vw, 7.5rem);
 
   --header-height: 76px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -58,9 +58,8 @@ h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
 }
 
 h2 {
@@ -108,6 +107,13 @@ img {
 
 .accent {
   color: var(--signal);
+}
+
+/* Accent words inside big type switch to Fraunces italic */
+h1 .accent,
+h2 .accent,
+.home-tagline .accent {
+  font-style: italic;
 }
 
 /* Page layout — .section is a full-width band, .container constrains its content */
@@ -301,10 +307,10 @@ img {
 }
 
 .hero__title {
-  max-width: 11em;
-  margin-bottom: 0.15em;
+  max-width: 10em;
+  margin-bottom: 0.2em;
   font-size: var(--fs-display);
-  line-height: 0.85;
+  line-height: 0.92;
 }
 
 .hero__subtitle {
@@ -343,10 +349,10 @@ img {
 .ticker__item {
   padding: 0.9rem 1.5rem;
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
   font-weight: 900;
+  font-style: italic;
   line-height: 1;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
