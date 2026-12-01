@@ -2,15 +2,16 @@ import React from "react";
 import SampleButton, { BOOKING_MESSAGE } from "./SampleButton";
 import "./Services.css";
 
-const prices = [
-  ["Haircut", "$45"],
-  ["Haircut and Beard", "$55"],
-  ["Beard Trim", "$30"],
-  ["Haircut 12 and Younger", "$30"],
-  ["Seniors", "$25"],
-  ["Eyebrows", "$10"],
-  ["Nose and Ear Waxing", "$10"],
-  ["Black Mask", "$10"],
+// Sample site: prices aren't listed, so nothing here can be taken as a real quote
+const services = [
+  "Haircut",
+  "Haircut and Beard",
+  "Beard Trim",
+  "Haircut 12 and Younger",
+  "Seniors",
+  "Eyebrows",
+  "Nose and Ear Waxing",
+  "Black Mask",
 ];
 
 export default function Services() {
@@ -31,17 +32,17 @@ export default function Services() {
         <div className="container">
           <span className="label">01 — Haircuts & Shaves</span>
           <ul className="menu-board">
-            {prices.map(([name, price]) => (
+            {services.map((name) => (
               <li className="menu-board__row" key={name}>
                 <span className="menu-board__name">{name}</span>
-                <span className="menu-board__price">{price}</span>
+                <span className="menu-board__price">Market price</span>
               </li>
             ))}
           </ul>
           <div className="house-call">
             <span className="house-call__title">House Calls</span>
             <span className="muted">By reservation only</span>
-            <span className="house-call__price">$100</span>
+            <span className="house-call__price">Market price</span>
           </div>
         </div>
       </section>

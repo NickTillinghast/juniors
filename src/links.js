@@ -5,5 +5,7 @@ export const BOOKING_URL = "https://squareup.com/appointments/book/o8m0jbj28qhof
 export const INSTAGRAM_URL = "https://www.instagram.com/juniorsbarberparlor/?hl=en";
 export const FACEBOOK_URL = "https://www.facebook.com/juniorsbarberparlor";
 export const YELP_URL = "https://www.yelp.com/biz/juniors-barber-parlor-phoenix";
-export const PHONE = { href: "tel:6022740000", label: "(602) 274-0000" };
-export const ADDRESS = "5324 N 7th Ave, Phoenix, AZ 85013";
+// Placeholder contact details: this is a sample site, so nothing points at a real business.
+// 555-01xx numbers are reserved for fictional use.
+export const PHONE = "(602) 555-0123";
+export const ADDRESS = "123 Sample St, Phoenix, AZ 85013";

@@ -11,7 +11,7 @@ export default function Location() {
         <h1 className="hero__title">
           Midtown <span className="accent">Phoenix</span>
         </h1>
-        <p className="hero__subtitle">We are located just north of Missouri and 7th Ave.</p>
+        <p className="hero__subtitle">Right in the heart of Midtown.</p>
       </section>
 
       <section className="section">
@@ -22,8 +22,8 @@ export default function Location() {
               <dd>{ADDRESS}</dd>
             </div>
             <div>
-              <dt className="label">Book an appointment</dt>
-              <dd><a href={PHONE.href}>{PHONE.label}</a></dd>
+              <dt className="label">Phone</dt>
+              <dd>{PHONE}</dd>
             </div>
             <div>
               <dt className="label">Connect with us</dt>
@@ -32,8 +32,8 @@ export default function Location() {
           </dl>
           <iframe
             className="location__map"
-            title="Map to Juniors Barber Parlor"
-            src="https://maps.google.com/maps?q=5324%20N%207th%20Ave%2C%20Phoenix%2C%20AZ%2085013&z=15&output=embed"
+            title="Map of Midtown Phoenix"
+            src="https://maps.google.com/maps?q=Midtown%2C%20Phoenix%2C%20AZ&z=13&output=embed"
             loading="lazy"
           />
         </div>

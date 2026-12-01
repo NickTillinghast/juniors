@@ -57,14 +57,15 @@
   margin: 0 0 0.4em;
 }
 
-.footer-link {
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.footer-link:hover,
-.footer-link:focus-visible {
-  color: var(--signal);
+.footer-note {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter) clamp(2rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--bone-muted);
 }
 
 .social-links {

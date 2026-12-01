@@ -35,9 +35,16 @@
 }
 
 .menu-board__price {
-  font-size: clamp(1.25rem, 2.9vw, 2.3rem);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-muted);
+}
+
+.menu-board__row:hover .menu-board__price {
+  color: var(--signal);
 }
 
 .house-call {
@@ -58,9 +65,10 @@
 
 .house-call__price {
   margin-left: auto;
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);
-  font-weight: 400;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--signal);
 }
 

@@ -27,11 +27,10 @@ export default function Footer() {
           <span className="label">Visit</span>
           <p>Juniors Barber Parlor</p>
           <p>{ADDRESS}</p>
-          <p className="muted">Northwest side of 7th Ave and Missouri</p>
         </div>
         <div className="footer-info">
           <span className="label">Contact</span>
-          <p><a className="footer-link" href={PHONE.href}>{PHONE.label}</a></p>
+          <p>{PHONE}</p>
           <div className="social-links">
             <SampleButton className="link-button" message={SOCIAL_MESSAGE} ariaLabel="Instagram"><FaInstagram /></SampleButton>
             <SampleButton className="link-button" message={SOCIAL_MESSAGE} ariaLabel="Facebook"><FaFacebookF /></SampleButton>
@@ -50,6 +49,8 @@ export default function Footer() {
           </dl>
         </div>
       </div>
+
+      <p className="footer-note">Sample site — the address, phone number and booking are placeholders.</p>
 
       <div className="footer-wordmark" aria-hidden="true">Junior's</div>
     </footer>
