@@ -1,37 +1,78 @@
 .services-hero {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)),
-    url(https://res.cloudinary.com/dqpatwz6c/image/upload/w_1920,f_auto,q_auto/v1585082718/juniors/yo5l1iotwtqxn5vxoyyd.jpg);
+  background-image: url(https://res.cloudinary.com/dqpatwz6c/image/upload/w_1920,f_auto,q_auto/v1585082718/juniors/yo5l1iotwtqxn5vxoyyd.jpg);
   background-position: bottom;
 }
 
-/* Two columns of "Service ....... $Price" rows */
-.price-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 4rem;
-  max-width: 800px;
-  margin: 0 auto 2rem;
+/* Big "Service ........ $Price" rows, like a shop menu board */
+.menu-board {
+  margin: 0;
   padding: 0;
   list-style: none;
-  text-align: left;
+  border-top: 1px solid var(--line);
 }
 
-.price-list li {
+.menu-board__row {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.8rem 0;
-  border-bottom: 1px dotted #bbb;
+  gap: 1.5rem;
+  padding: clamp(0.9rem, 2vw, 1.4rem) 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 0.2s, padding 0.3s;
+}
+
+.menu-board__row:hover {
+  padding-inline: 0.75rem;
+  color: var(--signal);
+}
+
+.menu-board__name {
+  font-size: clamp(1.7rem, 4.2vw, 3.4rem);
+}
+
+.menu-board__price {
+  font-size: clamp(1.7rem, 4.2vw, 3.4rem);
+  font-variant-numeric: tabular-nums;
 }
 
 .house-call {
-  margin: 0;
-  font-style: italic;
-  color: var(--jbp-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1.5px dashed var(--signal);
 }
 
-@media (max-width: 640px) {
-  .price-list {
-    grid-template-columns: 1fr;
-  }
+.house-call__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.house-call__price {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 900;
+  color: var(--signal);
+}
+
+.split--top {
+  align-items: start;
+}
+
+.policies {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.policies p {
+  margin: 0;
 }

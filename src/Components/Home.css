@@ -1,41 +1,56 @@
 .home-hero {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)),
-    url("https://res.cloudinary.com/dqpatwz6c/image/upload/w_1920,f_auto,q_auto/v1601956791/juniors/hplbcpb7nlkiv9mbpucs.jpg");
+  min-height: 100vh;
+  min-height: 100svh;
+  background-image: url("https://res.cloudinary.com/dqpatwz6c/image/upload/w_1920,f_auto,q_auto/v1601956791/juniors/hplbcpb7nlkiv9mbpucs.jpg");
 }
 
-/* Junior's photos stacked on the left, his story on the right */
+/* Two photos overlapping at an offset */
 .home-story {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 3.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(3rem, 7vw, 7rem);
   align-items: center;
-  text-align: left;
 }
 
 .home-story__photos {
-  display: grid;
-  gap: 1rem;
+  position: relative;
+  padding-bottom: 18%;
 }
 
-.home-story__photos img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
+.home-story__photo {
+  width: 78%;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 4px;
 }
 
-.home-story__text {
-  color: var(--jbp-text-muted);
+.home-story__photo--front {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  aspect-ratio: 1;
+  border: 8px solid var(--bone);
+}
+
+.pull-quote {
+  margin: 0 0 1.75rem;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--signal);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
 
 .home-video {
-  max-width: 720px;
-  margin: 2.5rem auto 1.5rem;
+  margin: clamp(3rem, 6vw, 5rem) 0 2rem;
   aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
 }
 
 .home-video iframe {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
@@ -43,24 +58,15 @@
 
 .home-tagline {
   margin: 0;
-  font-size: var(--fs-h3);
-  font-style: italic;
-  color: var(--jbp-text-muted);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .home-story {
     grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  /* Side by side above the story on phones so they don't push it too far down */
-  .home-story__photos {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-
-  .home-story__text h2 {
-    text-align: center;
   }
 }

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
+import { BOOKING_URL } from "../links";
 import "./Header.css";
 
 const links = [
@@ -12,6 +13,7 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
 
   // Close the mobile menu when tapping anywhere outside the header
@@ -25,35 +27,47 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Transparent over the hero photo, solid once the page scrolls
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const close = () => setOpen(false);
 
+  const className = ["site-header", scrolled && "site-header--solid", open && "site-header--open"]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <header className="site-header" ref={headerRef}>
-      <Link to="/" onClick={close}>
-        <img
-          className="site-header__logo"
-          src="https://res.cloudinary.com/dqpatwz6c/image/upload/h_160,f_auto,q_auto/v1585082702/juniors/yiqb0xw6owx1uspyprnu.png"
-          alt="Junior's Barber Parlor — home"
-        />
+    <header className={className} ref={headerRef}>
+      <Link to="/" onClick={close} className="wordmark" aria-label="Junior's Barber Parlor — home">
+        <span className="wordmark__name">Junior's</span>
+        <span className="wordmark__tag">Barber Parlor · PHX</span>
       </Link>
+      <nav id="site-nav" className="site-nav">
+        {links.map(({ to, label }, i) => (
+          <NavLink key={to} to={to} end onClick={close} className="site-nav__link">
+            <span className="site-nav__index">0{i + 1}</span>
+            {label}
+          </NavLink>
+        ))}
+        <a className="button button--signal site-nav__book" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+          Book
+        </a>
+      </nav>
       <button
         className="burger"
-        aria-label="Menu"
+        aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="site-nav"
         onClick={() => setOpen(!open)}
       >
         <span />
         <span />
-        <span />
       </button>
-      <nav id="site-nav" className={open ? "site-nav site-nav--open" : "site-nav"}>
-        {links.map(({ to, label }) => (
-          <NavLink key={to} to={to} end onClick={close} className="site-nav__link">
-            {label}
-          </NavLink>
-        ))}
-      </nav>
     </header>
   );
 }

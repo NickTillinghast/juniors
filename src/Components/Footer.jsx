@@ -1,45 +1,56 @@
 import React from "react";
-import { FaFacebookF } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaYelp } from "react-icons/fa";
+import { ADDRESS, BOOKING_URL, FACEBOOK_URL, INSTAGRAM_URL, PHONE, YELP_URL } from "../links";
 import "./Footer.css";
+
+const hours = [
+  ["Sunday", "Closed"],
+  ["Monday", "Closed"],
+  ["Tuesday", "9am–6pm"],
+  ["Wednesday", "9am–6pm"],
+  ["Thursday", "9am–6pm"],
+  ["Friday", "9am–6pm"],
+  ["Saturday", "8am–4pm"],
+];
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="social-links">
-        <a className="social-icon" href="https://www.facebook.com/juniorsbarberparlor" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-          <FaFacebookF size={32} />
-        </a>
-        <a className="button button--dark" href="https://squareup.com/appointments/book/o8m0jbj28qhofw/Y4XZ4EM2MHW86/start" target="_blank" rel="noopener noreferrer">Book Now</a>
-        <a className="social-icon" href="https://www.instagram.com/juniorsbarberparlor/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <FaInstagram size={32} />
-        </a>
-      </div>
+      <a className="footer-cta" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+        <span className="footer-cta__text">Book your chair</span>
+        <span className="footer-cta__arrow" aria-hidden="true">→</span>
+      </a>
+
       <div className="footer-main">
         <div className="footer-info">
-          <h2>Visit</h2>
+          <span className="label">Visit</span>
           <p>Juniors Barber Parlor</p>
-          <p>5324 N 7th Ave, Phoenix, AZ 85013</p>
-          <p>Northwest side of 7th Ave and Missouri</p>
+          <p>{ADDRESS}</p>
+          <p className="muted">Northwest side of 7th Ave and Missouri</p>
         </div>
         <div className="footer-info">
-          <h2>Contact</h2>
-          <p><a className="footer-link" href="tel:6022740000">(602) 274-0000</a></p>
-          <p><a className="footer-link" href="https://www.yelp.com/biz/juniors-barber-parlor-phoenix" target="_blank" rel="noopener noreferrer">Check out our reviews on Yelp</a></p>
+          <span className="label">Contact</span>
+          <p><a className="footer-link" href={PHONE.href}>{PHONE.label}</a></p>
+          <div className="social-links">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
+            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
+            <a href={YELP_URL} target="_blank" rel="noopener noreferrer" aria-label="Yelp reviews"><FaYelp /></a>
+          </div>
         </div>
         <div className="footer-info">
-          <h2>Hours</h2>
+          <span className="label">Hours</span>
           <dl className="hours">
-            <dt>Sunday</dt><dd>Closed</dd>
-            <dt>Monday</dt><dd>Closed</dd>
-            <dt>Tuesday</dt><dd>9am–6pm</dd>
-            <dt>Wednesday</dt><dd>9am–6pm</dd>
-            <dt>Thursday</dt><dd>9am–6pm</dd>
-            <dt>Friday</dt><dd>9am–6pm</dd>
-            <dt>Saturday</dt><dd>8am–4pm</dd>
+            {hours.map(([day, time]) => (
+              <React.Fragment key={day}>
+                <dt>{day}</dt>
+                <dd className={time === "Closed" ? "muted" : undefined}>{time}</dd>
+              </React.Fragment>
+            ))}
           </dl>
         </div>
       </div>
+
+      <div className="footer-wordmark" aria-hidden="true">Junior's</div>
     </footer>
   );
 }
