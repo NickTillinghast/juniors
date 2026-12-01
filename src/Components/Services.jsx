@@ -1,5 +1,5 @@
 import React from "react";
-import { BOOKING_URL } from "../links";
+import BookButton from "./BookButton";
 import "./Services.css";
 
 const prices = [
@@ -23,7 +23,7 @@ export default function Services() {
         </h1>
         <p className="hero__subtitle">We stand by our quality of work.</p>
         <div className="hero__actions">
-          <a className="button button--signal" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book With Us</a>
+          <BookButton className="button button--signal">Book With Us</BookButton>
         </div>
       </section>
 

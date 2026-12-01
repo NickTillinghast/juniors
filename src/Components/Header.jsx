@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
-import { BOOKING_URL } from "../links";
+import BookButton from "./BookButton";
 import "./Header.css";
 
 const links = [
@@ -54,9 +54,9 @@ export default function Header() {
             {label}
           </NavLink>
         ))}
-        <a className="button button--signal site-nav__book" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+        <BookButton className="button button--signal site-nav__book" onClick={close}>
           Book
-        </a>
+        </BookButton>
       </nav>
       <button
         className="burger"

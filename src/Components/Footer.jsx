@@ -1,6 +1,7 @@
 import React from "react";
 import { FaFacebookF, FaInstagram, FaYelp } from "react-icons/fa";
-import { ADDRESS, BOOKING_URL, FACEBOOK_URL, INSTAGRAM_URL, PHONE, YELP_URL } from "../links";
+import BookButton from "./BookButton";
+import { ADDRESS, FACEBOOK_URL, INSTAGRAM_URL, PHONE, YELP_URL } from "../links";
 import "./Footer.css";
 
 const hours = [
@@ -16,10 +17,10 @@ const hours = [
 export default function Footer() {
   return (
     <footer className="footer">
-      <a className="footer-cta" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+      <BookButton className="footer-cta">
         <span className="footer-cta__text">Book your chair</span>
         <span className="footer-cta__arrow" aria-hidden="true">→</span>
-      </a>
+      </BookButton>
 
       <div className="footer-main">
         <div className="footer-info">

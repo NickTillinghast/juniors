@@ -10,9 +10,13 @@
   justify-content: space-between;
   gap: 1rem;
   padding: clamp(2rem, 5vw, 3.5rem) var(--gutter);
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
   background-color: var(--signal);
   color: var(--ink);
-  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
   transition: background-color 0.25s;
 }
 

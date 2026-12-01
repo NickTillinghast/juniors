@@ -1,4 +1,5 @@
 // External links used on more than one page
+// Not linked while the site is a sample; BookButton shows a notice instead
 export const BOOKING_URL = "https://squareup.com/appointments/book/o8m0jbj28qhofw/Y4XZ4EM2MHW86/start";
 export const INSTAGRAM_URL = "https://www.instagram.com/juniorsbarberparlor/?hl=en";
 export const FACEBOOK_URL = "https://www.facebook.com/juniorsbarberparlor";
