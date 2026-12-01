@@ -1,68 +1,122 @@
-/* Brand colors — use these instead of one-off values */
+/* Palette — dark "after hours" shop with one hot accent. Use these instead of one-off values */
 :root {
-  --jbp-black: #111;
-  --jbp-white: #fff;
-  --jbp-red: #aa3627;
-  --jbp-red-dark: #8c2a1e;
-  --jbp-text: #222;
-  --jbp-text-muted: #444;
-  --jbp-gray-light: #e2e2e2;
-  --jbp-off-white: #f6f4f1;
+  --ink: #0c0c0c;
+  --ink-2: #161514;
+  --ink-3: #24221f;
+  --bone: #efe9df;
+  --bone-muted: #a8a197;
+  --line: rgba(239, 233, 223, 0.14);
+  --signal: #ff4a1c;
+  --signal-dark: #d93a10;
+
+  --font-display: "Alfa Slab One", Rockwell, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Type scale — every page uses these instead of its own sizes */
-  --fs-body: 1.125rem;
-  --fs-small: 0.95rem;
-  --fs-h2: clamp(1.6rem, 3.5vw, 2.25rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
   --fs-h3: 1.3rem;
+  --fs-h2: clamp(2rem, 4.4vw, 3.4rem);
+  --fs-display: clamp(2.6rem, 7.2vw, 6.4rem);
 
-  --header-height: 72px;
+  --header-height: 76px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
 }
 
 body {
   margin: 0;
-  background-color: var(--jbp-white);
-  color: var(--jbp-text);
-  font-family: "Ledger", Georgia, serif;
+  background-color: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-body);
   font-size: var(--fs-body);
-  line-height: 1.7;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ledger ships in one weight, so headings stay normal instead of faux-bold */
+/* Film grain over the whole site */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background-color: var(--signal);
+  color: var(--ink);
+}
+
 h1,
 h2,
 h3 {
-  font-family: inherit;
-  font-weight: normal;
-  line-height: 1.25;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+h1,
+h2 {
+  text-transform: uppercase;
 }
 
 h2 {
-  margin: 0 0 0.75em;
+  margin-bottom: 0.4em;
   font-size: var(--fs-h2);
-  color: var(--jbp-text);
 }
 
 h3 {
-  margin: 0 0 0.5em;
+  margin-bottom: 0.4em;
   font-size: var(--fs-h3);
-  color: var(--jbp-text);
+  font-weight: 400;
+  line-height: 1;
 }
 
 p {
   margin: 0 0 1em;
 }
 
+a {
+  color: inherit;
+}
+
 img {
+  display: block;
   max-width: 100%;
   height: auto;
 }
 
-/* Page layout — .section is a full-width band, .container and .prose
-   constrain its content (wide for grids, narrow for reading) */
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* Small mono label above headings, e.g. "01 — The Shop" */
+.label {
+  display: block;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.accent {
+  color: var(--signal);
+}
+
+/* Page layout — .section is a full-width band, .container constrains its content */
 .page {
-  animation: fadein 0.5s;
+  animation: fadein 0.6s ease-out;
 }
 
 @keyframes fadein {
@@ -75,118 +129,265 @@ img {
 }
 
 .section {
-  padding: 4.5rem 1.5rem;
+  padding: clamp(4.5rem, 10vw, 8rem) var(--gutter);
 }
 
-.section--alt {
-  background-color: var(--jbp-off-white);
+.section--bone {
+  background-color: var(--bone);
+  color: var(--ink);
+}
+
+.section--ink-2 {
+  background-color: var(--ink-2);
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
-.prose {
-  max-width: 40em;
-  margin: 0 auto;
-  color: var(--jbp-text-muted);
+/* Heading on the left, body copy on the right */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
 }
 
-@media (max-width: 768px) {
-  .section {
-    padding: 3rem 1.25rem;
+.split__body {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
   }
 }
 
-/* Shared button — every call to action on the site uses this.
-   .button--light sits on dark photos, .button--dark on light backgrounds. */
+.muted {
+  color: var(--bone-muted);
+}
+
+.section--bone .muted {
+  color: #5c5750;
+}
+
+/* Shared button — every call to action on the site uses this */
 .button {
-  display: inline-block;
-  padding: 0.85em 2.2em;
-  border: 2px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 1.05em 1.8em;
+  border: 1.5px solid currentColor;
   background-color: transparent;
-  font-family: "Ledger", Georgia, serif;
-  font-size: 18px;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s,
-    transform 0.2s, box-shadow 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.button::after {
+  content: "→";
+  transition: transform 0.2s;
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+  transform: translateX(4px);
 }
 
 .button:hover,
 .button:focus-visible {
-  transform: translateY(-2px);
+  background-color: var(--bone);
+  border-color: var(--bone);
+  color: var(--ink);
 }
 
-.button--light {
-  color: var(--jbp-white);
+.button--signal {
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
 }
 
-.button--light:hover,
-.button--light:focus-visible {
-  background-color: var(--jbp-white);
-  border-color: var(--jbp-white);
-  color: var(--jbp-red);
-  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.35);
+.button--signal:hover,
+.button--signal:focus-visible {
+  background-color: var(--bone);
+  border-color: var(--bone);
 }
 
-.button--dark {
-  color: var(--jbp-black);
+.section--bone .button:not(.button--signal) {
+  color: var(--ink);
 }
 
-.button--dark:hover,
-.button--dark:focus-visible {
-  background-color: var(--jbp-red);
-  border-color: var(--jbp-red);
-  color: var(--jbp-white);
-  box-shadow: 0 6px 20px rgba(170, 54, 39, 0.35);
+.section--bone .button:not(.button--signal):hover,
+.section--bone .button:not(.button--signal):focus-visible {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bone);
 }
 
-@media (max-width: 414px) {
-  .button {
-    font-size: 16px;
-    padding: 0.8em 1.6em;
+/* A button styled like plain text, for SampleButtons that replace links */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+/* "This is a sample site" notice opened by SampleButton */
+.sample-dialog {
+  /* Stays visible even when opened from the hidden mobile menu */
+  visibility: visible;
+  /* Resets text styles it would otherwise inherit from where its button sits */
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  max-width: min(30rem, calc(100vw - 2.5rem));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--signal);
+  background-color: var(--ink-2);
+  color: var(--bone);
+}
+
+.sample-dialog::backdrop {
+  background-color: rgba(12, 12, 12, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.sample-dialog__body {
+  padding: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.sample-dialog h2 {
+  font-size: clamp(2.2rem, 7vw, 3rem);
+}
+
+.sample-dialog form {
+  margin: 0;
+}
+
+.sample-dialog[open] {
+  animation: dialog-in 0.25s ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
 
-/* Shared page hero — photo banner with a centered title, subtitle and button.
+/* Shared page hero — full-bleed photo, oversized title anchored bottom-left.
    Each page sets only its own background-image. */
 .hero {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   box-sizing: border-box;
-  min-height: 70vh;
-  padding: 3em 1.5em;
-  text-align: center;
-  color: var(--jbp-white);
+  min-height: 78vh;
+  padding: calc(var(--header-height) + 3rem) var(--gutter) clamp(2.5rem, 6vw, 4.5rem);
+  background-color: var(--ink);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12, 12, 12, 0.7) 0%, rgba(12, 12, 12, 0) 65%),
+    linear-gradient(180deg, rgba(12, 12, 12, 0.55) 0%, rgba(12, 12, 12, 0.1) 30%, rgba(12, 12, 12, 0.85) 82%, var(--ink) 100%);
+}
+
+.hero > * {
+  position: relative;
+}
+
 .hero__title {
-  max-width: 14em;
-  margin: 0 0 0.3em;
-  font-family: "Ledger", Georgia, serif;
-  font-size: clamp(2.1rem, 6vw, 3.75rem);
-  line-height: 1.2;
+  max-width: 11em;
+  margin-bottom: 0.25em;
+  font-size: var(--fs-display);
+  line-height: 0.98;
 }
 
 .hero__subtitle {
-  margin: 0 0 1.6em;
-  font-family: "Ledger", Georgia, serif;
-  font-size: clamp(1.15rem, 2.5vw, 1.7rem);
-  font-weight: normal;
+  max-width: 34em;
+  margin: 0 0 2rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  color: var(--bone);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 60vh;
+    min-height: 68vh;
+  }
+}
+
+/* Scrolling ticker strip */
+.ticker {
+  overflow: hidden;
+  border-block: 1px solid var(--ink);
+  background-color: var(--signal);
+  color: var(--ink);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 32s linear infinite;
+}
+
+.ticker__item {
+  padding: 0.9rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker__item::after {
+  content: "✦";
+  margin-left: 3rem;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .ticker__track {
+    animation: none;
   }
 }
