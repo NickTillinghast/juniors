@@ -23,6 +23,11 @@
   object-fit: cover;
 }
 
+/* Landscape shot cropped to portrait: shift the crop left so Junior stays in frame */
+.home-story__photo--back {
+  object-position: 20% center;
+}
+
 .home-story__photo--front {
   position: absolute;
   right: 0;
